@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src=".github/repo/logo/TheKnight.png" alt="TheKnight">
+  <img src=".github/repo/logo/TheKnight-256x256.png" alt="TheKnight">
 
   <br/>
 
@@ -16,8 +16,6 @@
   [FAQ](docs/FAQ.md)&nbsp;&bull;&nbsp;[Notices](docs/NOTICES.md)
 
 </h4>
-
-v1.0
 
 ---
 
