@@ -1,3 +1,29 @@
 # .github/development/working/
 
-`%RepositoryName%` working documents and data go here.
+Player Character (PC)
+Non-Player Character (NPC)
+Avatar
+Unit
+Enemy
+Mob
+Creep
+Hero
+Villain
+Leader
+Companion
+Ally
+Opponent
+Monster
+Special
+Boss
+
+
+Battle
+
+Rule
+
+Tutorial
+
+Deck
+
+Set
