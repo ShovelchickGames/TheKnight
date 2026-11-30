@@ -1,1 +1,1 @@
-# %GameName%: Notices
+# The Knight: Notices

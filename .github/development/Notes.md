@@ -1,1 +1,2 @@
-# %GameName%: Development notes
+# THE KNIGHT: Development notes
+

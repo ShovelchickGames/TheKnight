@@ -1,1 +1,1 @@
-# %GameName%: Known issues
+# The Knight: Known issues

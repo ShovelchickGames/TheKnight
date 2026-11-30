@@ -1,10 +1,10 @@
 # Characters
 
-## Sir Rodrick the Fearless
+## Sir Roderick the Fearless
 
-**Canon.** Rodrick was born a peasant and served as a squire in his youth. He earned his knighthood through years of service and became a beloved knight of Cravenwest. King Earle regards him almost as a son.
+**Canon.** Roderick was born a peasant and served as a squire in his youth. He earned his knighthood through years of service and became a beloved knight of Cravenwest. King Earle regards him almost as a son.
 
-**Proposed.** Rodrick grew up near the Briarford crossing, where a delayed ferry could leave a household without market earnings for a week. Years of escort duty taught him which roads flood, which farmsteads can shelter travelers, and which promises the crown has yet to keep. At court he answers to Sir Rodrick. At the ferry, people still expect him to take a rope when one is handed to him.
+**Proposed.** Roderick grew up near the Briarford crossing, where a delayed ferry could leave a household without market earnings for a week. Years of escort duty taught him which roads flood, which farmsteads can shelter travelers, and which promises the crown has yet to keep. At court he answers to Sir Roderick. At the ferry, people still expect him to take a rope when one is handed to him.
 
 His reputation makes people follow him into danger. Early in the crisis, he assumes that means he ought to take every risk himself. His ascent depends on learning to trust people with work he cannot do from the mountain. The opening scene introduces him in Briarford helping unload an ash-covered grain cart when the last convoy lantern fails to appear.
 
@@ -14,7 +14,7 @@ His reputation makes people follow him into danger. Early in the crisis, he assu
 
 **Canon.** Abbazagorath is an ancient dragon who lives at the summit of Abbazagorath, the volcanic mountain named for him. His hatred of humanity runs so deep that the people of Cravenwest cannot reason or bargain with him.
 
-**Proposed.** He has watched generations rebuild along the river. During this crisis he strikes at the roads and storehouses that let them stay. People below first see his shadow cross the ash cloud. The summit is the only place where Rodrick sees him at rest.
+**Proposed.** He has watched generations rebuild along the river. During this crisis he strikes at the roads and storehouses that let them stay. People below first see his shadow cross the ash cloud. The summit is the only place where Roderick sees him at rest.
 
 He can fly and breathe fire. Rising steam can hide movement from him, and the rim's narrow paths limit where he can land. The volcano has its own activity. Some ashfalls and tremors have natural causes, and the people below cannot always tell the difference.
 
@@ -22,9 +22,9 @@ He can fly and breathe fire. Rising steam can hide movement from him, and the ri
 
 ## King Earle Cravenwest
 
-**Canon.** Earle is king of Cravenwest and holds Rodrick in near-filial affection.
+**Canon.** Earle is king of Cravenwest and holds Roderick in near-filial affection.
 
-**Proposed.** Earle can empty the royal granary or send his household guard upriver, with consequences for every other district that depends on them. He signs the order to release the grain himself and entrusts the crossing to people who know the river. He wants Rodrick to come home and has to give the knight room to decide what that will take.
+**Proposed.** Earle can empty the royal granary or send his household guard upriver, with consequences for every other district that depends on them. He signs the order to release the grain himself and entrusts the crossing to people who know the river. He wants Roderick to come home and has to give the knight room to decide what that will take.
 
 ## Supporting cast
 
