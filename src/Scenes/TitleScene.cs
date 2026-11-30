@@ -11,7 +11,7 @@ internal sealed class TitleScene : IScene
     private readonly TitleSettings _settings;
     private readonly SpriteBatch _sprites;
     // Both words are trimmed to their letters and drawn at their relative sizes
-    // (see TitleScreen/titleScreenArt.json), so one scale applies to both.
+    // (see TitleScreen/TitleScreenArt.json), so one scale applies to both.
     private readonly Texture2D _topWord;
     private readonly Texture2D _mainWord;
     private readonly Texture2D _playButton;
@@ -20,7 +20,7 @@ internal sealed class TitleScene : IScene
     public TitleScene(GraphicsDevice device, GameData data)
     {
         _device = device;
-        _settings = data.Load<TitleSettings>("TitleScreen/titleScreen.json");
+        _settings = data.Load<TitleSettings>("TitleScreen/TitleScreen.json");
         _sprites = new SpriteBatch(device);
         _topWord = data.LoadTexture(device, _settings.TopWordImage);
         _mainWord = data.LoadTexture(device, _settings.MainWordImage);

@@ -18,8 +18,8 @@ public class KnightGame : Game
 
     public KnightGame()
     {
-        GameSettings settings = _data.Load<GameSettings>("game.json");
-        _input = _data.Load<InputSettings>("input.json");
+        GameSettings settings = _data.Load<GameSettings>("Game.json");
+        _input = _data.Load<InputSettings>("Input.json");
         _graphics = new GraphicsDeviceManager(this)
         {
             PreferredBackBufferWidth = settings.WindowWidth,

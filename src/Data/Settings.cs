@@ -6,10 +6,10 @@ namespace TheKnight.Data;
 
 // The shapes of the JSON files in AppData.
 
-/// <summary>AppData/game.json</summary>
+/// <summary>AppData/Game.json</summary>
 internal sealed record GameSettings(string WindowTitle, int WindowWidth, int WindowHeight);
 
-/// <summary>AppData/input.json</summary>
+/// <summary>AppData/Input.json</summary>
 internal sealed record InputSettings(InputBinding Skip, InputBinding Quit);
 
 internal sealed record InputBinding(Keys[] Keys, Buttons[] Buttons)
@@ -22,7 +22,7 @@ internal sealed record InputBinding(Keys[] Keys, Buttons[] Buttons)
 internal sealed record StudioIntroSettings(
     float HoldSeconds, float FadeSeconds, Color FadeColor, ShovelchickIntroSettings Ident);
 
-/// <summary>AppData/TitleScreen/titleScreen.json</summary>
+/// <summary>AppData/TitleScreen/TitleScreen.json</summary>
 internal sealed record TitleSettings(
     Color BackgroundColor,
     string TopWordImage,
