@@ -18,7 +18,7 @@ Keep the repository simple while there is only one project, and start writing do
 | --- | --- |
 | [Setting guide](../lore/README.md) | The premise, proposed tone and opening, and links to the rest. |
 | [Canon record](../lore/canon.md) | The owner's premise, missing portrait references and open decisions. |
-| [Characters](../lore/characters.md) | Sir Rodrick, Abbazagorath, King Earle and two proposed supporting characters. |
+| [Characters](../lore/characters.md) | Sir Roderick, Abbazagorath, King Earle and two proposed supporting characters. |
 | [Cravenwest and the mountain](../lore/cravenwest.md) | Geography, people and customs. |
 | [Story chronology and cards](../lore/story-and-cards.md) | The order of events and sample card text. |
 
