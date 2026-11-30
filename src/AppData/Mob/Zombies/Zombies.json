@@ -1,12 +1,8 @@
 {
   "name": "Zombies",
-<<<<<<< Updated upstream
-  "description": "A walking corpse in tattered clothes."
-=======
   "description": "A walking corpse in tattered clothes.",
   "behavior": {
     "castPriority": [ "HighestCost", "HighestAttack", "HighestDefense" ],
     "slotPreference": [ "Destroy", "Open", "Other" ]
   }
->>>>>>> Stashed changes
 }

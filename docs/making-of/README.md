@@ -23,12 +23,9 @@ A running, human-readable story of how the game gets built: what we decided, wha
 | 015 | 2026-11-30 | [A home for characters](015-actor-folder.md) | `AppData/Actor/` is ready for heroes, villains and mobs. |
 | 016 | 2026-11-30 | [Planning for a series](016-series-conventions.md) | The conventions to carry into later games are written into `AGENT.md`. |
 | 017 | 2026-11-30 | [PascalCase data files](017-pascalcase-data-files.md) | All data files are renamed to one style. |
-<<<<<<< Updated upstream
-=======
 | 018 | 2026-11-30 | [The game board](018-game-board.md) | The first card battle rules, playable against the Rats with placeholder cards. |
 | 019 | 2026-11-30 | [A manual, a front page and code comments](019-documentation.md) | The code is commented, and the game gets a manual and a fuller README. |
 | 020 | 2026-11-30 | [Less in the engine](020-less-in-the-engine.md) | Board styling, opponent behaviour and the font's characters move into AppData. |
->>>>>>> Stashed changes
 
 > Add a new row at the bottom of this table whenever you add a chapter.
 

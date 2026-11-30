@@ -1,12 +1,8 @@
 {
   "name": "Rats",
-<<<<<<< Updated upstream
-  "description": "Just your standard vermin."
-=======
   "description": "Just your standard vermin.",
   "behavior": {
     "castPriority": [ "HighestCost", "HighestAttack", "HighestDefense" ],
     "slotPreference": [ "Destroy", "Open", "Other" ]
   }
->>>>>>> Stashed changes
 }

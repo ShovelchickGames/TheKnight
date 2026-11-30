@@ -27,10 +27,7 @@ internal sealed class TitleScene : IScene
     public TitleScene(GraphicsDevice device, GameData data)
     {
         _device = device;
-<<<<<<< Updated upstream
-=======
         _data = data;
->>>>>>> Stashed changes
         _settings = data.Load<TitleSettings>("TitleScreen/TitleScreen.json");
         _sprites = new SpriteBatch(device);
         _topWord = data.LoadTexture(device, _settings.TopWordImage);

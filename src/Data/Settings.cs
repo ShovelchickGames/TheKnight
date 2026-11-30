@@ -11,11 +11,6 @@ namespace TheKnight.Data;
 // The shapes of the JSON files in AppData.
 
 /// <summary>AppData/Game.json</summary>
-<<<<<<< Updated upstream
-internal sealed record GameSettings(string WindowTitle, int WindowWidth, int WindowHeight);
-
-/// <summary>AppData/Input.json</summary>
-=======
 /// <param name="WindowTitle">The window's title.</param>
 /// <param name="WindowWidth">The window's width in pixels.</param>
 /// <param name="WindowHeight">The window's height in pixels.</param>
@@ -24,7 +19,6 @@ internal sealed record GameSettings(string WindowTitle, int WindowWidth, int Win
 /// <summary>AppData/Input.json</summary>
 /// <param name="Skip">What skips the intro.</param>
 /// <param name="Quit">What closes the game.</param>
->>>>>>> Stashed changes
 internal sealed record InputSettings(InputBinding Skip, InputBinding Quit);
 
 /// <summary>The keys and gamepad buttons for one action.</summary>
@@ -49,8 +43,6 @@ internal sealed record StudioIntroSettings(
     float HoldSeconds, float FadeSeconds, Color FadeColor, ShovelchickIntroSettings Ident);
 
 /// <summary>AppData/TitleScreen/TitleScreen.json</summary>
-<<<<<<< Updated upstream
-=======
 /// <param name="BackgroundColor">The screen's colour.</param>
 /// <param name="TopWordImage">The image of the upper word.</param>
 /// <param name="MainWordImage">The image of the main word.</param>
@@ -58,7 +50,6 @@ internal sealed record StudioIntroSettings(
 /// <param name="MaxHeightFraction">The most of the window's height the title may take.</param>
 /// <param name="WordGapFraction">The gap between the words as a part of the upper word's height.</param>
 /// <param name="PlayButton">The Play button.</param>
->>>>>>> Stashed changes
 internal sealed record TitleSettings(
     Color BackgroundColor,
     string TopWordImage,
