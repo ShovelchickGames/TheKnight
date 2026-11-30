@@ -1,0 +1,287 @@
+<!--
+This file contains MONSTER data for Card Creator.
+-->
+<MONSTERS>
+<!-- MONSTER TEMPLATE -->
+    <MONSTER>
+        <NAME>MONSTER_NAME</NAME>
+        <NAMETYPE>FIRST,LAST,FULL,FULLNICK,NICK,TYPE</NAMETYPE>
+        <DESCRIPTION>MONSTER_DESCRIPTION</DESCRIPTION>
+        <FLAVORTEXT>
+            <a>EXAMPLE_A</a>
+            <b>EXAMPLE_B</b> 
+        </FLAVORTEXT>
+        <INSET>
+            <s1>y/n</s1>
+            <s2>y/n</s2>
+            <s3>y/n</s3>
+            <s4>y/n</s4>
+            <s5>y/n</s5>
+        </INSET>
+        <CASTINGCOST>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CASTINGCOST>
+        <CARDCOLOR>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CARDCOLOR>
+        <MONSTERCOLOR>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </MONSTERCOLOR>
+        <RARITY>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </RARITY>
+        <RACE>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </RACE>
+        <CLASS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CLASS>
+        <BLESS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </BLESS>
+        <CURSE>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CURSE>
+        <ATK>
+            <s1>0,0</s1>
+            <s2>0,0</s2>
+            <s3>0,0</s3>
+            <s4>0,0</s4>
+            <s5>0,0</s5>
+        </ATK>
+        <DEF>
+            <s1>0,0</s1>
+            <s2>0,0</s2>
+            <s3>0,0</s3>
+            <s4>0,0</s4>
+            <s5>0,0</s5>
+        </DEF>
+    </MONSTER>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- MONSTER: BEAR -->
+    <MONSTER>
+        <NAME>Bear</NAME>
+        <INSET>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </INSET>
+        <COST>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </COST>
+        <RARITY>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </RARITY>
+        <CARDCOLOR>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CARDCOLOR>
+        <MONSTERCOLOR>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </MONSTERCOLOR>
+        <MONSTERRACE>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </MONSTERRACE>
+        <MONSTERCLASS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </MONSTERCLASS>
+        <BLESS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </BLESS>
+        <CURSE>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CURSE>
+        <HARDBLESS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </HARDBLESS>
+        <ATK>
+            <s1>0,0</s1>
+            <s2>0,0</s2>
+            <s3>0,0</s3>
+            <s4>0,0</s4>
+            <s5>0,0</s5>
+        </ATK>
+        <DEF>
+            <s1>0,0</s1>
+            <s2>0,0</s2>
+            <s3>0,0</s3>
+            <s4>0,0</s4>
+            <s5>0,0</s5>
+        </DEF>
+    </MONSTER>
+<!-- MONSTER: SNAKE -->
+    <MONSTER>
+        <NAME>Snake</NAME>
+        <SET>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </SET>
+        <COST>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </COST>
+        <RARITY>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </RARITY>
+        <CARDCOLOR>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CARDCOLOR>
+        <MONSTERCOLOR>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </MONSTERCOLOR>
+        <MONSTERRACE>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </MONSTERRACE>
+        <MONSTERCLASS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </MONSTERCLASS>
+        <BLESS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </BLESS>
+        <CURSE>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </CURSE>
+        <HARDBLESS>
+            <s1>default;none;none</s1>
+            <s2>default;none;none</s2>
+            <s3>default;none;none</s3>
+            <s4>default;none;none</s4>
+            <s5>default;none;none</s5>
+        </HARDBLESS>
+        <ATK>
+            <s1>0,0</s1>
+            <s2>0,0</s2>
+            <s3>0,0</s3>
+            <s4>0,0</s4>
+            <s5>0,0</s5>
+        </ATK>
+        <DEF>
+            <s1>0,0</s1>
+            <s2>0,0</s2>
+            <s3>0,0</s3>
+            <s4>0,0</s4>
+            <s5>0,0</s5>
+        </DEF>
+    </MONSTER>
+</MONSTERS>  
