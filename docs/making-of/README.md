@@ -26,6 +26,7 @@ A running, human-readable story of how the game gets built: what we decided, wha
 | 018 | 2026-11-30 | [The game board](018-game-board.md) | The first card battle rules, playable against the Rats with placeholder cards. |
 | 019 | 2026-11-30 | [A manual, a front page and code comments](019-documentation.md) | The code is commented, and the game gets a manual and a fuller README. |
 | 020 | 2026-11-30 | [Less in the engine](020-less-in-the-engine.md) | Board styling, opponent behaviour and the font's characters move into AppData. |
+| 021 | 2026-11-30 | [One file to ship](021-single-file-publishing.md) | Publishing makes a single self-contained executable. |
 
 > Add a new row at the bottom of this table whenever you add a chapter.
 

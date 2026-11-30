@@ -14,6 +14,22 @@
     <TieredPGO>true</TieredPGO>
   </PropertyGroup>
 
+  <!--
+    Publishing makes one self-contained executable: the .NET runtime, native libraries, AppData and
+    content are all inside it, and are unpacked to a temporary folder when the game starts.
+    These settings apply to "dotnet publish" only, so builds keep AppData as editable files.
+    Pick the platform with -r win-x64, osx-arm64 or osx-x64; without it, the current one is used.
+  -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <UseCurrentRuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">true</UseCurrentRuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
     <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*" />

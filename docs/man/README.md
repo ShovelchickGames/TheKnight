@@ -20,7 +20,19 @@ This manual describes the game as it is built today. The cards are placeholders,
 
 ## Installing and running
 
-There is no installer or download yet, so you run the game from its source code. It has been built and run on Windows only.
+There is no installer or download yet. The game has been run on Windows only.
+
+### If you were given the game as a single file
+
+There is nothing to install. On Windows, double-click `TheKnight.exe`.
+
+On a Mac, open Terminal in the file's folder, run `chmod +x TheKnight`, then `./TheKnight`. macOS may ask you to allow it under Privacy & Security. This has not been tried on a Mac.
+
+The first start can take a few seconds longer while the game unpacks.
+
+### From the source code
+
+To make the single file yourself, see [Publishing](../../README.md#publishing).
 
 You need:
 

@@ -32,7 +32,7 @@ A card battle game built with MonoGame. You play Sir Roderick the Fearless, knig
 
 ## Status
 
-Playable prototype. A full game against a computer opponent (the Rats) runs from start to finish. The cards are placeholders, and some rules are [still provisional](docs/man/README.md#provisional-rules). It has been built and run on Windows only.
+Playable prototype. A full game against a computer opponent (the Rats) runs from start to finish. The cards are placeholders, and some rules are [still provisional](docs/man/README.md#provisional-rules). It has been run on Windows only. It also publishes for macOS, but that has not been tried on a Mac.
 
 ## Playing
 
@@ -57,6 +57,30 @@ dotnet test
 ```
 
 The first build downloads packages from nuget.org and restores MonoGame's content tools.
+
+### Publishing
+
+Publishing makes one self-contained executable. The player needs nothing else installed. Run the line for the platform you want:
+
+```powershell
+dotnet publish src -c Release -r win-x64
+```
+
+```powershell
+dotnet publish src -c Release -r osx-arm64
+```
+
+```powershell
+dotnet publish src -c Release -r osx-x64
+```
+
+The file (`TheKnight.exe`, or `TheKnight` for macOS) is written to `src/bin/Release/net11.0/<platform>/publish/`. Use `osx-arm64` for Macs with Apple silicon and `osx-x64` for Intel Macs.
+
+`AppData/` and the runtime are inside the file and are unpacked to a temporary folder when the game starts, so changing the game's data means publishing again. While developing, builds still read `AppData/` as ordinary files.
+
+The publish shows warning `NETSDK1244`. It is expected: it is about the setting that puts `AppData/` inside the file.
+
+A macOS file made on Windows loses its "executable" permission. On the Mac, run `chmod +x TheKnight` first. It is not signed by a registered developer, so macOS may ask you to allow it under Privacy & Security.
 
 The game is defined by the data in [`src/AppData/`](src/AppData/README.md): rules, cards, text, layout and art. The source code is the engine that reads it.
 

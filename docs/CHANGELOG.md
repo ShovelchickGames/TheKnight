@@ -19,12 +19,14 @@
 - Rules and opponent tests in `tests/TheKnight.Tests/`.
 - XML documentation comments throughout the source and tests.
 - Player's manual, repository README, development journal, lore and series conventions.
+- Publishing as a single self-contained executable for `win-x64`, `osx-arm64` and `osx-x64`.
 
 ### Known limitations
 
 - The cards are placeholders.
 - Some rules are [provisional](man/README.md#provisional-rules).
-- Built and run on Windows only. There is no installer or packaged download.
+- Run on Windows only; the macOS builds have not been tried on a Mac and are not signed or packaged as an app.
+- There is no installer or download.
 - The Zombies cannot be fought yet.
 
 ---
