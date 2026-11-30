@@ -11,7 +11,7 @@ Read this master file first, then the relevant specialist before acting. Special
 | Task | Specialist |
 | --- | --- |
 | Requirements, design, architecture, implementation planning | [Dotnet-CSharp-ArchitectureAndImplementationPlanning.agent.md](agents/Dotnet-CSharp-ArchitectureAndImplementationPlanning.agent.md) |
-| Implement features, fix defects, review code | [Dotnet-CSharp-Coding.agent.md](agents/Dotnet-CSharp-Coding.agent.agent.md) |
+| Implement features, fix defects, review code | [Dotnet-CSharp-Coding.agent.md](agents/Dotnet-CSharp-Coding.agent.md) |
 | Write tests, diagnose failures, debug | [Dotnet-CSharp-TestsAndDebugging.agent.md](agents/Dotnet-CSharp-TestsAndDebugging.agent.md) |
 | Whitespace, formatting and style-only work | [Dotnet-CSharp-CodeFormatting.agent.md](agents/Dotnet-CSharp-CodeFormatting.agent.md) |
 | Add or update C# XML comments | [Dotnet-CSharp-XmlDocumentation.agent.md](agents/Dotnet-CSharp-XmlDocumentation.agent.md) |
@@ -26,7 +26,7 @@ The root README specialist owns only the repository-root `README.md`; use the Te
 
 ## MonoGame framework routing
 
-For projects using MonoGame, load the relevant general specialist for the task and [Agent-MonoGame-Core.md](agents/Agent-MonoGame-Core.md) for framework-wide context. Load only the additional MonoGame modules needed for the requested work. MonoGame modules supply framework-specific rules within the selected general specialist’s scope. When multiple modules are loaded, apply each rule from its owning module; do not repeat discovery or verification solely because another module is active.
+For projects using MonoGame, load the relevant general specialist for the task and [MonoGame-Core.agent.md](agents/MonoGame-Core.agent.md) for framework-wide context. Load only the additional MonoGame modules needed for the requested work. MonoGame modules supply framework-specific rules within the selected general specialist’s scope. When multiple modules are loaded, apply each rule from its owning module; do not repeat discovery or verification solely because another module is active.
 
 | MonoGame concern | Specialist |
 | --- | --- |
@@ -46,6 +46,10 @@ Develop and maintain the setting of a game.
 | Type of worldbuilding | Specialist |
 | --- | --- |
 | General | [ShovelchickGames-Worldbuilding.agent.md](agents/ShovelchickGames-Worldbuilding.agent.md) |
+
+## Making-of journal
+
+This project keeps a human-readable development journal in [`docs/making-of/`](docs/making-of/README.md). When your work changes the game (features, setup, tooling, notable decisions or problems), add a numbered chapter there using the template and conventions in that README, put images or attachments in `docs/making-of/assets/<chapter>/`, and add the chapter to the index table. Do this as part of the task, not afterwards.
 
 ## Discover project context
 
@@ -93,3 +97,11 @@ For substantive tasks, report the outcome, files changed (or inspected for read-
 A root `AGENTS.md` is recognized by some tools, but automatic discovery, nested scope and linked-file loading vary. For providers that do not discover it, attach or explicitly reference this file and the relevant specialist in the session or supported project instructions. Do not assume these Markdown files register agents, grant tools, or execute commands automatically.
 
 <!-- 261130 -->
+
+## The Knight is data-driven
+
+The game is defined by [`src/AppData/`](src/AppData/README.md); the code is the engine that makes it work.
+
+- Put configuration, rules, lists, tuning values, text, colours and images in `src/AppData/`, as JSON wherever the content is data. Keep source files for code and logic.
+- When adding a feature, define its data in `AppData` first and have the code read it. Do not hard-code values that change what the game is.
+- Add new files to the table in `src/AppData/README.md`.

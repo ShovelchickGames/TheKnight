@@ -128,3 +128,6 @@ artifacts/
 *.[Cc]ache
 # but keep track of directories ending in .cache
 !?*.[Cc]ache/
+### .NET / MonoGame build output
+[Bb]in/
+[Oo]bj/
