@@ -27,6 +27,7 @@ A running, human-readable story of how the game gets built: what we decided, wha
 | 019 | 2026-11-30 | [A manual, a front page and code comments](019-documentation.md) | The code is commented, and the game gets a manual and a fuller README. |
 | 020 | 2026-11-30 | [Less in the engine](020-less-in-the-engine.md) | Board styling, opponent behaviour and the font's characters move into AppData. |
 | 021 | 2026-11-30 | [One file to ship](021-single-file-publishing.md) | Publishing makes a single self-contained executable. |
+| 022 | 2026-11-30 | [What carries forward](022-what-carries-forward.md) | The handoff to *The Wizard*: what to reuse, settle and leave behind. |
 
 > Add a new row at the bottom of this table whenever you add a chapter.
 
