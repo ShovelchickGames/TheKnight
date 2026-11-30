@@ -1,3 +1,6 @@
+// 261130_code
+// 261130_documentation
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using TheKnight.Data;
@@ -8,6 +11,7 @@ namespace TheKnight.Scenes;
 internal sealed class TitleScene : IScene
 {
     private readonly GraphicsDevice _device;
+    private readonly GameData _data;
     private readonly TitleSettings _settings;
     private readonly SpriteBatch _sprites;
     // Both words are trimmed to their letters and drawn at their relative sizes
@@ -17,9 +21,16 @@ internal sealed class TitleScene : IScene
     private readonly Texture2D _playButton;
     private TimeSpan _time;
 
+    /// <summary>Loads the title screen.</summary>
+    /// <param name="device">The graphics device to draw with.</param>
+    /// <param name="data">The loader for the AppData files.</param>
     public TitleScene(GraphicsDevice device, GameData data)
     {
         _device = device;
+<<<<<<< Updated upstream
+=======
+        _data = data;
+>>>>>>> Stashed changes
         _settings = data.Load<TitleSettings>("TitleScreen/TitleScreen.json");
         _sprites = new SpriteBatch(device);
         _topWord = data.LoadTexture(device, _settings.TopWordImage);
@@ -27,13 +38,22 @@ internal sealed class TitleScene : IScene
         _playButton = data.LoadTexture(device, _settings.PlayButton.Image);
     }
 
-    public IScene Update(TimeSpan elapsed, bool skipPressed)
+    /// <inheritdoc/>
+    public IScene Update(TimeSpan elapsed, SceneInput input)
     {
         _time += elapsed;
-        return this;
+        return input.Clicked && ButtonShown && Arrange().Button.Contains(input.Pointer)
+            ? new GameBoardScene(_device, _data)
+            : this;
     }
 
-    public void Draw()
+    /// <summary>True once the Play button has appeared.</summary>
+    private bool ButtonShown => _time >= TimeSpan.FromSeconds(_settings.PlayButton.DelaySeconds);
+
+    // Where the title and the button go in the current window.
+    /// <summary>Works out where the title and the button go in the current window.</summary>
+    /// <returns>The title's scale, top and word gap, and the button's area.</returns>
+    private (float Scale, float Top, float Gap, Rectangle Button) Arrange()
     {
         Viewport view = _device.Viewport;
         float gap = _topWord.Height * _settings.WordGapFraction;
@@ -43,19 +63,29 @@ internal sealed class TitleScene : IScene
             view.Height * _settings.MaxHeightFraction / blockHeight);
         float top = (view.Height - blockHeight * scale) / 2;
 
+        PlayButtonSettings button = _settings.PlayButton;
+        float titleBottom = top + blockHeight * scale;
+        float space = view.Height - titleBottom;
+        float height = Math.Min(view.Height * button.HeightFraction, space * button.MaxSpaceFraction);
+        float width = height * _playButton.Width / _playButton.Height;
+        var bounds = new Rectangle((int)((view.Width - width) / 2), (int)(titleBottom + (space - height) / 2),
+            (int)width, (int)height);
+        return (scale, top, gap, bounds);
+    }
+
+    /// <inheritdoc/>
+    public void Draw()
+    {
+        Viewport view = _device.Viewport;
+        (float scale, float top, float gap, Rectangle button) = Arrange();
+
         _device.Clear(_settings.BackgroundColor);
         _sprites.Begin(samplerState: SamplerState.LinearClamp);
         DrawCentred(_topWord, top, scale);
         DrawCentred(_mainWord, top + (_topWord.Height + gap) * scale, scale);
 
-        PlayButtonSettings button = _settings.PlayButton;
-        if (_time >= TimeSpan.FromSeconds(button.DelaySeconds))
-        {
-            float titleBottom = top + blockHeight * scale;
-            float space = view.Height - titleBottom;
-            float height = Math.Min(view.Height * button.HeightFraction, space * button.MaxSpaceFraction);
-            DrawCentred(_playButton, titleBottom + (space - height) / 2, height / _playButton.Height);
-        }
+        if (ButtonShown)
+            DrawCentred(_playButton, button.Y, (float)button.Height / _playButton.Height);
 
         _sprites.End();
 
@@ -65,5 +95,6 @@ internal sealed class TitleScene : IScene
     }
 
     // The textures belong to GameData.
+    /// <inheritdoc/>
     public void Dispose() => _sprites.Dispose();
 }

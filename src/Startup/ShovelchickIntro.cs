@@ -1,3 +1,6 @@
+// 261130_code
+// 261130_documentation
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -6,16 +9,27 @@ namespace ShovelchickGames.Startup;
 /// <summary>Plays the Shovelchick Games studio ident once.</summary>
 internal sealed class ShovelchickIntro : IDisposable
 {
+    /// <summary>When the walk ends, in seconds.</summary>
     private float WalkEnd => _settings.Timeline.WalkEnd;
+    /// <summary>When the turn ends, in seconds.</summary>
     private float TurnEnd => _settings.Timeline.TurnEnd;
+    /// <summary>When the shovel is fully raised, in seconds.</summary>
     private float LiftEnd => _settings.Timeline.LiftEnd;
+    /// <summary>When the shovel strikes the ground, in seconds.</summary>
     private float Impact => _settings.Timeline.Impact;
+    /// <summary>How long the figure takes to recover from the strike, in seconds.</summary>
     private float Recovery => _settings.Timeline.Recovery;
+    /// <summary>When the ident ends, in seconds.</summary>
     private float End => _settings.Timeline.End;
+    /// <summary>The height of the ground on the canvas.</summary>
     private float Ground => _settings.Ground;
+    /// <summary>The horizontal position where the figure comes to rest.</summary>
     private float Center => _settings.Center;
+    /// <summary>The canvas width.</summary>
     private int Width => _settings.CanvasWidth;
+    /// <summary>The canvas height.</summary>
     private int Height => _settings.CanvasHeight;
+    /// <summary>The silhouette's colour.</summary>
     private Color Ink => _settings.InkColor;
 
     private readonly ShovelchickIntroSettings _settings;
@@ -28,6 +42,10 @@ internal sealed class ShovelchickIntro : IDisposable
     private int _vertexCount;
     private float _time;
 
+    /// <summary>Creates the drawing resources for the ident.</summary>
+    /// <param name="device">The graphics device to draw with.</param>
+    /// <param name="wordmark">The studio name, owned by the caller.</param>
+    /// <param name="settings">What the ident shows and when.</param>
     public ShovelchickIntro(GraphicsDevice device, Texture2D wordmark, ShovelchickIntroSettings settings)
     {
         _settings = settings;
@@ -46,12 +64,17 @@ internal sealed class ShovelchickIntro : IDisposable
     /// <summary>Time until the figure comes to rest. The rest of the intro holds that frame.</summary>
     public TimeSpan AnimationDuration => TimeSpan.FromSeconds(Impact + Recovery);
 
+    /// <summary>True once the ident has reached its end.</summary>
     public bool IsComplete => _time >= End;
 
+    /// <summary>Moves the ident forward, stopping at its end.</summary>
+    /// <param name="elapsed">Time since the previous call.</param>
     public void Advance(TimeSpan elapsed) => _time = Math.Min(End, _time + (float)elapsed.TotalSeconds);
 
+    /// <summary>Jumps to the end of the ident.</summary>
     public void Skip() => _time = End;
 
+    /// <summary>Draws the current frame, scaled to fit the viewport.</summary>
     public void Draw()
     {
         Viewport original = _device.Viewport;
@@ -88,6 +111,7 @@ internal sealed class ShovelchickIntro : IDisposable
         _sprites.End();
     }
 
+    /// <summary>Builds and draws the figure onto the canvas.</summary>
     private void DrawScene()
     {
         _vertexCount = 0;
@@ -102,6 +126,7 @@ internal sealed class ShovelchickIntro : IDisposable
         }
     }
 
+    /// <summary>Adds the walking, turning and striking figure and the shovel for the current time.</summary>
     private void DrawPerformer()
     {
         const float start = -66;
@@ -186,6 +211,12 @@ internal sealed class ShovelchickIntro : IDisposable
         DrawArm(shoulder, Vector2.Lerp(elbow, forwardElbow, turn), lowerHand);
     }
 
+    /// <summary>Adds the body, head and hair.</summary>
+    /// <param name="body">The point the body hangs from.</param>
+    /// <param name="turn">How far the figure has turned to the front, from 0 to 1.</param>
+    /// <param name="sway">The sideways lean of the upper body.</param>
+    /// <param name="cadence">The position in the walking cycle, in radians.</param>
+    /// <param name="moving">How much the figure is still moving, from 0 to 1.</param>
     private void DrawOutline(Vector2 body, float turn, float sway, float cadence, float moving)
     {
         Vector2 previousLeft = default;
@@ -215,6 +246,11 @@ internal sealed class ShovelchickIntro : IDisposable
         }
     }
 
+    /// <summary>Adds one leg and its foot.</summary>
+    /// <param name="hip">The top of the leg.</param>
+    /// <param name="foot">The position and tilt of the foot.</param>
+    /// <param name="turn">How far the figure has turned to the front, from 0 to 1.</param>
+    /// <param name="brace">How far the figure is braced from the strike, from 0 to 1.</param>
     private void DrawLeg(Vector2 hip, (Vector2 Sole, float Pitch) foot, float turn, float brace)
     {
         float heel = MathHelper.Lerp(-6, -8, turn);
@@ -240,6 +276,10 @@ internal sealed class ShovelchickIntro : IDisposable
         Triangle(instep, FootPoint(toe - 3, -3), toeBottom, Ink);
     }
 
+    /// <summary>Adds one arm.</summary>
+    /// <param name="shoulder">The top of the arm.</param>
+    /// <param name="elbow">The elbow.</param>
+    /// <param name="hand">The hand.</param>
     private void DrawArm(Vector2 shoulder, Vector2 elbow, Vector2 hand)
     {
         Taper(shoulder, elbow, 7.8f, 4.9f, Ink);
@@ -249,6 +289,13 @@ internal sealed class ShovelchickIntro : IDisposable
         Ellipse(hand, 4.5f, 6, Ink, 16);
     }
 
+    /// <summary>Finds the middle joint of a two-part limb.</summary>
+    /// <param name="start">The first end of the limb.</param>
+    /// <param name="end">The other end.</param>
+    /// <param name="upper">The length from the first end to the joint.</param>
+    /// <param name="lower">The length from the joint to the other end.</param>
+    /// <param name="side">1 or -1, choosing which way the joint bends.</param>
+    /// <returns>The joint's position.</returns>
     private static Vector2 Bend(Vector2 start, Vector2 end, float upper, float lower, float side)
     {
         Vector2 offset = end - start;
@@ -259,11 +306,30 @@ internal sealed class ShovelchickIntro : IDisposable
         return start + direction * along + new Vector2(-direction.Y, direction.X) * outward * side;
     }
 
+    /// <summary>Measures how far the current time is through an interval.</summary>
+    /// <param name="start">The interval's start, in seconds.</param>
+    /// <param name="end">The interval's end, in seconds.</param>
+    /// <returns>A value from 0 to 1.</returns>
     private float Progress(float start, float end) => MathHelper.Clamp((_time - start) / (end - start), 0, 1);
 
+    /// <summary>As <see cref="Progress"/>, with a smooth start and finish.</summary>
+    /// <param name="start">The interval's start, in seconds.</param>
+    /// <param name="end">The interval's end, in seconds.</param>
+    /// <returns>A value from 0 to 1.</returns>
     private float Ease(float start, float end) => MathHelper.SmoothStep(0, 1, Progress(start, end));
+    /// <summary>Adds a straight line of even width.</summary>
+    /// <param name="a">One end.</param>
+    /// <param name="b">The other end.</param>
+    /// <param name="width">The line's width.</param>
+    /// <param name="color">The line's colour.</param>
     private void Segment(Vector2 a, Vector2 b, float width, Color color) => Taper(a, b, width / 2, width / 2, color);
 
+    /// <summary>Adds a line whose width changes along its length.</summary>
+    /// <param name="a">One end.</param>
+    /// <param name="b">The other end.</param>
+    /// <param name="start">Half the width at the first end.</param>
+    /// <param name="end">Half the width at the other end.</param>
+    /// <param name="color">The line's colour.</param>
     private void Taper(Vector2 a, Vector2 b, float start, float end, Color color)
     {
         Vector2 delta = b - a;
@@ -274,6 +340,12 @@ internal sealed class ShovelchickIntro : IDisposable
         Quad(a - normal * start, a + normal * start, b + normal * end, b - normal * end, color);
     }
 
+    /// <summary>Adds a filled ellipse.</summary>
+    /// <param name="center">The middle.</param>
+    /// <param name="x">The horizontal radius.</param>
+    /// <param name="y">The vertical radius.</param>
+    /// <param name="color">The fill colour.</param>
+    /// <param name="sides">The number of triangles it is made from.</param>
     private void Ellipse(Vector2 center, float x, float y, Color color, int sides = 32)
     {
         Vector2 last = center + new Vector2(x, 0);
@@ -286,14 +358,32 @@ internal sealed class ShovelchickIntro : IDisposable
         }
     }
 
+    /// <summary>Adds a filled four-sided shape, with corners given in order.</summary>
+    /// <param name="a">The first corner.</param>
+    /// <param name="b">The second corner.</param>
+    /// <param name="c">The third corner.</param>
+    /// <param name="d">The fourth corner.</param>
+    /// <param name="color">The fill colour.</param>
     private void Quad(Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color color)
     {
         Triangle(a, b, c, color);
         Triangle(a, c, d, color);
     }
 
+    /// <summary>Adds a triangle of one colour.</summary>
+    /// <param name="a">The first corner.</param>
+    /// <param name="b">The second corner.</param>
+    /// <param name="c">The third corner.</param>
+    /// <param name="color">The fill colour.</param>
     private void Triangle(Vector2 a, Vector2 b, Vector2 c, Color color) => Triangle(a, b, c, color, color, color);
 
+    /// <summary>Adds a triangle with a colour at each corner.</summary>
+    /// <param name="a">The first corner.</param>
+    /// <param name="b">The second corner.</param>
+    /// <param name="c">The third corner.</param>
+    /// <param name="first">The colour at the first corner.</param>
+    /// <param name="second">The colour at the second corner.</param>
+    /// <param name="third">The colour at the third corner.</param>
     private void Triangle(Vector2 a, Vector2 b, Vector2 c, Color first, Color second, Color third)
     {
         _vertices[_vertexCount++] = new VertexPositionColor(new Vector3(a, 0), first);
@@ -301,6 +391,7 @@ internal sealed class ShovelchickIntro : IDisposable
         _vertices[_vertexCount++] = new VertexPositionColor(new Vector3(c, 0), third);
     }
 
+    /// <inheritdoc/>
     public void Dispose()
     {
         _effect.Dispose();

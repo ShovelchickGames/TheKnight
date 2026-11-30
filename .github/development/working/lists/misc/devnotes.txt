@@ -1,3 +1,0 @@
-﻿DuLabel
-* Fix Create.Single so image and text align work
-* Fix Create.Single so image

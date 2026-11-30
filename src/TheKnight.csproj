@@ -23,6 +23,10 @@
     <MonoGameContentReference Include="Content\Content.mgcb" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="TheKnight.Tests" />
+  </ItemGroup>
+
   <!-- The files that define the game, copied beside the executable. -->
   <ItemGroup>
     <None Update="AppData\**\*" CopyToOutputDirectory="PreserveNewest" />

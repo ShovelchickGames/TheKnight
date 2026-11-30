@@ -1,1 +1,1 @@
-# %GameName%: Design document
+# THE KNIGHT: Design document

@@ -1,3 +1,6 @@
+// 261130_code
+// 261130_documentation
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using TheKnight.Data;
@@ -15,7 +18,9 @@ public class KnightGame : Game
     private readonly InputSettings _input;
     private IScene? _scene;
     private bool _skipWasDown;
+    private bool _clickWasDown;
 
+    /// <summary>Reads the window and input settings.</summary>
     public KnightGame()
     {
         GameSettings settings = _data.Load<GameSettings>("Game.json");
@@ -30,11 +35,13 @@ public class KnightGame : Game
         Window.Title = settings.WindowTitle;
     }
 
+    /// <inheritdoc/>
     protected override void LoadContent()
     {
         _scene = new StudioIntroScene(GraphicsDevice, _data);
     }
 
+    /// <inheritdoc/>
     protected override void UnloadContent()
     {
         _scene?.Dispose();
@@ -43,6 +50,7 @@ public class KnightGame : Game
         base.UnloadContent();
     }
 
+    /// <inheritdoc/>
     protected override void Update(GameTime gameTime)
     {
         GamePadState gamePad = GamePad.GetState(PlayerIndex.One);
@@ -54,10 +62,14 @@ public class KnightGame : Game
 
         bool skipDown = _input.Skip.IsDown(keyboard, gamePad);
 
+        MouseState mouse = Mouse.GetState();
+        bool clickDown = mouse.LeftButton == ButtonState.Pressed;
+
         // Scenes pause while the window is in the background.
         if (_scene is { } scene && IsActive)
         {
-            IScene next = scene.Update(gameTime.ElapsedGameTime, skipDown && !_skipWasDown);
+            IScene next = scene.Update(gameTime.ElapsedGameTime,
+                new SceneInput(skipDown && !_skipWasDown, mouse.Position, clickDown && !_clickWasDown));
             if (next != scene)
             {
                 scene.Dispose();
@@ -66,9 +78,11 @@ public class KnightGame : Game
         }
 
         _skipWasDown = skipDown;
+        _clickWasDown = clickDown;
         base.Update(gameTime);
     }
 
+    /// <inheritdoc/>
     protected override void Draw(GameTime gameTime)
     {
         _scene?.Draw();

@@ -1,6 +1,0 @@
-Resistance
-size/height/length/weight
-stage
-weakness
-retreat
-effect

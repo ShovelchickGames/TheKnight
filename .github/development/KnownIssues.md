@@ -1,1 +1,1 @@
-# %GameName%: Known issues (development)
+# THE KNIGHT: Known issues (development)

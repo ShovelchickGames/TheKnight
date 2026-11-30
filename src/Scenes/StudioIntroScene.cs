@@ -1,3 +1,6 @@
+// 261130_code
+// 261130_documentation
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ShovelchickGames.Startup;
@@ -16,6 +19,9 @@ internal sealed class StudioIntroScene : IScene
     private readonly Texture2D _pixel;
     private TimeSpan _time;
 
+    /// <summary>Loads the intro.</summary>
+    /// <param name="device">The graphics device to draw with.</param>
+    /// <param name="data">The loader for the AppData files.</param>
     public StudioIntroScene(GraphicsDevice device, GameData data)
     {
         _device = device;
@@ -28,21 +34,25 @@ internal sealed class StudioIntroScene : IScene
         _pixel.SetData([Color.White]);
     }
 
+    /// <summary>When the fade begins.</summary>
     private TimeSpan FadeStart => _intro.AnimationDuration + TimeSpan.FromSeconds(_settings.HoldSeconds);
 
+    /// <summary>How long the fade takes.</summary>
     private TimeSpan FadeDuration => TimeSpan.FromSeconds(_settings.FadeSeconds);
 
-    public IScene Update(TimeSpan elapsed, bool skipPressed)
+    /// <inheritdoc/>
+    public IScene Update(TimeSpan elapsed, SceneInput input)
     {
         _time += elapsed;
         _intro.Advance(elapsed);
 
         // The last update at full fade is drawn before the title replaces it.
-        return skipPressed || _time > FadeStart + FadeDuration
+        return input.SkipPressed || _time > FadeStart + FadeDuration
             ? new TitleScene(_device, _data)
             : this;
     }
 
+    /// <inheritdoc/>
     public void Draw()
     {
         _intro.Draw();
@@ -56,6 +66,7 @@ internal sealed class StudioIntroScene : IScene
         }
     }
 
+    /// <inheritdoc/>
     public void Dispose()
     {
         _intro.Dispose();
