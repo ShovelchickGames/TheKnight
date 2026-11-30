@@ -21,6 +21,8 @@ A running, human-readable story of how the game gets built: what we decided, wha
 | 013 | 2026-11-30 | [A Game folder in AppData](013-appdata-game-folder.md) | The screens and `game.json` move under `AppData/Game/`. |
 | 014 | 2026-11-30 | [The Game folder is removed](014-appdata-flat.md) | Everything in `AppData/Game/` moves up into `AppData/`. |
 | 015 | 2026-11-30 | [A home for characters](015-actor-folder.md) | `AppData/Actor/` is ready for heroes, villains and mobs. |
+| 016 | 2026-11-30 | [Planning for a series](016-series-conventions.md) | The conventions to carry into later games are written into `AGENT.md`. |
+| 017 | 2026-11-30 | [PascalCase data files](017-pascalcase-data-files.md) | All data files are renamed to one style. |
 
 > Add a new row at the bottom of this table whenever you add a chapter.
 
@@ -35,6 +37,7 @@ A running, human-readable story of how the game gets built: what we decided, wha
 
 - **One chapter per meaningful step**, such as a feature, a milestone, a notable decision or a problem worth remembering. Small tweaks can be added to the latest chapter instead of getting their own.
 - **Chapters are dated and numbered, and never renumbered.** If something later changes, add a new chapter or an "Update" note instead of rewriting history.
+- **The last chapter of the game is "What carries forward":** what the next game in the series should take from this one.
 - **Be honest about verification.** Say what was actually run or seen, and what was not.
 - **Never include secrets**, personal data or machine-specific paths.
 - Keep binaries reasonable in size. Prefer PNG or WebP for stills and short GIFs or MP4s for motion.
