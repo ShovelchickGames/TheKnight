@@ -19,6 +19,13 @@
 
 ---
 
+> [!NOTE]
+> AI was used *heavily* when developing **The Knight**.
+>
+> You can read more about why [here](https://github.com/ShovelchickGames/ShovelchickGames).
+
+---
+
 A card battle game built with MonoGame. You play Sir Roderick the Fearless, knight of the Kingdom of Cravenwest, in a battle of cards across five slots. It is the first in a series of games that builds toward a larger card RPG.
 
 ![The game board, with five slots on each side and the player's hand along the bottom](docs/man/images/card-selected.png)

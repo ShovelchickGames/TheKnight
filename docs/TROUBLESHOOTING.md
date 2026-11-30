@@ -1,1 +1,1 @@
-# %GameName%: Troubleshooting
+# The Knight: Troubleshooting
